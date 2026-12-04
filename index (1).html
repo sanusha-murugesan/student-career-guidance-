@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECE CareerConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7FB;--grid:#DCE3F0;--card:#fff;--ink:#14203A;--mute:#55627F;--acc:#2B5BFF;--accink:#fff;--amber:#F2A900;--line:#C9D3E6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E1424;--grid:#1A2441;--card:#141C33;--ink:#E8EDF8;--mute:#9AA7C7;--acc:#7C9BFF;--accink:#0E1424;--line:#27335A}}
+:root[data-theme=dark]{--bg:#0E1424;--grid:#1A2441;--card:#141C33;--ink:#E8EDF8;--mute:#9AA7C7;--acc:#7C9BFF;--accink:#0E1424;--line:#27335A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:16px/1.6 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,8vw,4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:600}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{font:800 1.1rem "Bricolage Grotesque",sans-serif;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{padding:6px 10px;text-decoration:none;color:var(--ink);white-space:nowrap;border-radius:6px;font-size:.92rem}
+nav a:hover{background:var(--grid)}
+#theme{background:none;border:2px solid var(--ink);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit}
+section{max-width:1000px;margin:0 auto;padding:56px 16px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:16px;box-shadow:4px 4px 0 var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);border:2px solid var(--ink);padding:10px 18px;font:600 1rem inherit;text-decoration:none;cursor:pointer;border-radius:4px;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#hero{padding-top:40px}
+#hero p{max-width:52ch;color:var(--mute);font-size:1.1rem}
+#wave{width:100%;height:120px;margin-top:24px;background:var(--card);border:2px solid var(--ink)}
+.freq{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--mute);font-size:.9rem}
+.freq input{flex:1;accent-color:var(--acc)}
+.tag{display:inline-block;font-size:.78rem;padding:1px 8px;border:1.5px solid var(--ink);border-radius:20px;margin:2px 4px 2px 0}
+.tag.sample{background:var(--amber);color:#14203A;border-color:#14203A}
+.career{cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.career:hover{background:var(--grid)}
+#career-detail{margin-top:24px;display:none}
+#career-detail ol,#career-detail ul{padding-left:20px;margin:6px 0 14px}
+input,select,textarea{width:100%;padding:9px 10px;border:2px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);font:inherit}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.92rem}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.filters>*{flex:1 1 180px}
+.lvl{border-left:4px solid var(--acc);padding-left:10px;margin:8px 0;font-size:.92rem}
+.resume-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:800px){.resume-wrap{grid-template-columns:1fr}}
+#preview{background:#fff;color:#111;padding:24px;border:2px solid var(--ink);min-height:300px;font-size:.92rem}
+#preview h3{font-size:1.6rem;margin:0}
+#preview h4{margin:14px 0 4px;border-bottom:1.5px solid #111;font:700 .95rem "Bricolage Grotesque",sans-serif}
+#preview p,#preview ul{margin:3px 0}
+#preview ul{padding-left:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{padding:6px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:20px;cursor:pointer;font:inherit}
+.tabs button[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+.msg{margin-top:12px;font-weight:600}
+.err{color:#C2271D}
+footer{text-align:center;padding:32px 16px;color:var(--mute);border-top:2px solid var(--ink)}
+@media print{body{background:#fff}body>*:not(#print-area){display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">ECE CareerConnect</span>
+  <nav>
+    <a href="#careers">Careers</a><a href="#internships">Internships</a><a href="#skills">Skills</a><a href="#resume">Resume</a><a href="#interview">Interview</a><a href="#showcase">Projects</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" aria-label="Switch light or dark theme">Theme</button>
+</header>
+
+<main>
+<section id="hero">
+  <h1>Build your future in electronics and communication</h1>
+  <p>Explore ECE careers, find internships, learn the right skills, and make a resume. All in one place.</p>
+  <div class="row"><a class="btn" href="#careers">Explore careers</a><a class="btn alt" href="#internships">Find internships</a></div>
+  <svg id="wave" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Signal wave that changes with the slider"><path id="wp" fill="none" stroke="var(--acc)" stroke-width="3"/></svg>
+  <div class="freq"><label for="fr" style="margin:0">Signal frequency</label><input id="fr" type="range" min="1" max="12" value="3"></div>
+</section>
+
+<section id="careers">
+  <h2>Career options for ECE</h2>
+  <p>Tap a role to see skills, tools and a roadmap.</p>
+  <div class="grid" id="career-grid"></div>
+  <div class="card" id="career-detail" tabindex="-1"></div>
+</section>
+
+<section id="internships">
+  <h2>Internships</h2>
+  <p><span class="tag sample">Sample</span> These listings are examples for the demo. They are not real openings. Check company websites for live internships.</p>
+  <div class="filters">
+    <input id="isearch" type="search" placeholder="Search role, company or skill" aria-label="Search internships">
+    <select id="iloc" aria-label="Filter by location"><option value="">All locations</option></select>
+  </div>
+  <div class="grid" id="intern-grid"></div>
+  <p id="intern-empty" class="msg" hidden>No internships match. Try a different word.</p>
+</section>
+
+<section id="skills">
+  <h2>Skill development hub</h2>
+  <div class="tabs" id="skill-tabs" role="group" aria-label="Choose a skill"></div>
+  <div class="card" id="skill-box"></div>
+</section>
+
+<section id="resume">
+  <h2>Resume builder</h2>
+  <div class="resume-wrap">
+    <div>
+      <label for="r-name">Full name</label><input id="r-name" value="Your Name">
+      <label for="r-contact">Email and phone</label><input id="r-contact" placeholder="you@email.com, 98XXXXXXXX">
+      <label for="r-edu">Education</label><textarea id="r-edu" rows="2">B.E. Electronics and Communication Engineering, Your College, 2028</textarea>
+      <label for="r-skills">Technical skills (one per line)</label><textarea id="r-skills" rows="3">C Programming
+MATLAB
+Arduino</textarea>
+      <label for="r-proj">Projects (one per line)</label><textarea id="r-proj" rows="3">Smart plant monitor using ESP32 and soil sensor</textarea>
+      <label for="r-cert">Certifications and achievements (one per line)</label><textarea id="r-cert" rows="2"></textarea>
+      <div class="row"><button class="btn" id="pdf">Download as PDF</button></div>
+      <p class="msg" style="font-weight:400;color:var(--mute)">In the print window, choose "Save as PDF".</p>
+    </div>
+    <div id="print-area"><div id="preview" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section id="interview">
+  <h2>Interview preparation</h2>
+  <div class="tabs" id="iv-tabs" role="group" aria-label="Question type"></div>
+  <div class="card" id="iv-box"></div>
+</section>
+
+<section id="showcase">
+  <h2>Student project showcase</h2>
+  <div class="grid" id="proj-grid"></div>
+  <h3 style="margin-top:32px">Add your project</h3>
+  <div class="card">
+    <label for="p-title">Project title</label><input id="p-title">
+    <label for="p-parts">Components used</label><input id="p-parts" placeholder="ESP32, DHT11, OLED">
+    <label for="p-desc">What does it do?</label><textarea id="p-desc" rows="3"></textarea>
+    <label for="p-git">GitHub link</label><input id="p-git" type="url" placeholder="https://github.com/...">
+    <div class="row"><button class="btn" id="p-add">Add project</button></div>
+    <p class="msg err" id="p-err" role="alert"></p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Register your interest</h2>
+  <form class="card" id="reg" novalidate>
+    <label for="g-name">Student name</label><input id="g-name" required>
+    <label for="g-email">Email</label><input id="g-email" type="email" required>
+    <label for="g-college">College</label><input id="g-college" required>
+    <label for="g-dept">Department</label><input id="g-dept" value="ECE" required>
+    <label for="g-year">Year</label><select id="g-year"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+    <label for="g-int">Career interest</label><select id="g-int"></select>
+    <div class="row"><button class="btn" type="submit">Register</button></div>
+    <p class="msg" id="g-msg" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>ECE CareerConnect. A student project.</footer>
+
+<script>
+// Paste your Google Apps Script web app URL here after deploying (see README).
+const SCRIPT_URL = "";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lines = s => s.split("\n").map(x => x.trim()).filter(Boolean);
+
+/* Theme */
+$("#theme").onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+};
+
+/* Hero wave */
+function wave(){
+  const f = +$("#fr").value; let d = "";
+  for(let x = 0; x <= 600; x += 4) d += (x ? "L" : "M") + x + " " + (60 - 45 * Math.sin(x / 600 * f * 2 * Math.PI)).toFixed(1);
+  $("#wp").setAttribute("d", d);
+}
+$("#fr").oninput = wave; wave();
+
+/* Careers */
+const careers = [
+ ["VLSI design engineer","Designs the chips inside phones and laptops.",["Digital electronics","Verilog HDL","CMOS basics"],["Xilinx Vivado","ModelSim","Cadence (college labs)"],["Learn digital design","Write Verilog and simulate","Do an FPGA mini project","Learn physical design basics"],"Semiconductor design companies, chip startups"],
+ ["Embedded systems engineer","Writes the software that runs inside devices.",["Embedded C","Microcontrollers","RTOS basics"],["Arduino IDE","STM32CubeIDE","Keil"],["Master C","Program Arduino and STM32","Learn UART, SPI and I2C","Build a sensor project"],"Automotive, consumer electronics, medical devices"],
+ ["PCB design engineer","Turns circuits into manufacturable boards.",["Circuit theory","Schematic capture","Signal integrity"],["KiCad","Altium Designer","EasyEDA"],["Learn basic circuits","Draw schematics in KiCad","Route a 2-layer board","Get it fabricated"],"Electronics manufacturers, design services firms"],
+ ["RF engineer","Works on antennas, radios and wireless links.",["Electromagnetics","Antenna theory","Smith chart"],["MATLAB","HFSS or CST (college labs)","Spectrum analyser"],["Revise EM theory","Simulate an antenna","Learn link budgets","Measure with a VNA if lab allows"],"Telecom, defence, satellite companies"],
+ ["Telecommunications engineer","Plans and maintains communication networks.",["Digital communication","Networking","4G and 5G basics"],["MATLAB","Wireshark","GNU Radio"],["Learn modulation","Study LTE and 5G","Simulate a link in MATLAB","Learn networking"],"Telecom operators, equipment makers"],
+ ["IoT developer","Connects sensors and devices to the internet.",["Sensors","ESP32 or Raspberry Pi","MQTT and HTTP"],["Arduino IDE","Blynk or Thingspeak","Node-RED"],["Learn Arduino","Use ESP32 WiFi","Send data to a cloud dashboard","Build a full IoT project"],"IoT startups, smart home and agriculture companies"],
+ ["Hardware engineer","Tests and validates electronic products.",["Analog and digital circuits","Debugging","Lab instruments"],["Oscilloscope","Multimeter","LTspice"],["Learn circuit analysis","Use LTspice","Debug real boards","Document test results"],"Electronics product companies"],
+ ["Signal processing engineer","Processes audio, image and radar signals.",["DSP","MATLAB or Python","Filters and FFT"],["MATLAB","Python with NumPy","Simulink"],["Learn DSP theory","Design FIR and IIR filters","Process real audio","Try an image or radar project"],"Audio, imaging, defence and AI companies"]
+];
+$("#career-grid").innerHTML = careers.map((c,i) => `<button class="card career" data-i="${i}"><h3>${esc(c[0])}</h3><span>${esc(c[1])}</span></button>`).join("");
+$("#career-grid").onclick = e => {
+  const b = e.target.closest(".career"); if(!b) return;
+  const c = careers[b.dataset.i], d = $("#career-detail");
+  const ul = a => "<ul>" + a.map(x => `<li>${esc(x)}</li>`).join("") + "</ul>";
+  d.innerHTML = `<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><b>Required skills</b>${ul(c[2])}<b>Tools to learn</b>${ul(c[3])}<b>Roadmap</b><ol>${c[4].map(x=>`<li>${esc(x)}</li>`).join("")}</ol><b>Where to look for jobs</b><p>${esc(c[5])}</p>`;
+  d.style.display = "block"; d.focus(); d.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+$("#g-int").innerHTML = careers.map(c => `<option>${esc(c[0])}</option>`).join("");
+
+/* Internships (sample data) */
+const interns = [
+ ["Demo Semiconductors Pvt Ltd","VLSI design intern","Verilog, digital design","2 months","Bengaluru"],
+ ["Sample Embedded Labs","Embedded firmware intern","Embedded C, STM32","3 months","Chennai"],
+ ["Example IoT Works","IoT prototype intern","ESP32, MQTT","2 months","Coimbatore"],
+ ["Demo PCB Studio","PCB design intern","KiCad, schematics","1 month","Remote"],
+ ["Sample Telecom Co","Network testing intern","Networking, 4G basics","3 months","Hyderabad"],
+ ["Example DSP Systems","Signal processing intern","MATLAB, FFT","2 months","Remote"],
+ ["Demo Robotics Hub","Hardware testing intern","Oscilloscope, debugging","6 weeks","Pune"],
+ ["Sample RF Systems","RF test intern","Antenna basics, MATLAB","2 months","Chennai"]
+];
+$("#iloc").innerHTML += [...new Set(interns.map(i => i[4]))].map(l => `<option>${l}</option>`).join("");
+function showInterns(){
+  const q = $("#isearch").value.toLowerCase(), l = $("#iloc").value;
+  const r = interns.filter(i => (!l || i[4] === l) && i.join(" ").toLowerCase().includes(q));
+  $("#intern-grid").innerHTML = r.map(i => `<div class="card"><span class="tag sample">Sample</span><h3>${esc(i[1])}</h3><p style="margin:0">${esc(i[0])}</p><p style="margin:6px 0;color:var(--mute)">${esc(i[2])}</p><span class="tag">${esc(i[3])}</span><span class="tag">${esc(i[4])}</span><p style="margin:10px 0 0"><a href="#internships" aria-label="Apply link placeholder">Apply link goes here</a></p></div>`).join("");
+  $("#intern-empty").hidden = r.length > 0;
+}
+$("#isearch").oninput = showInterns; $("#iloc").onchange = showInterns; showInterns();
+
+/* Skills */
+const skills = {
+ "C programming":["Variables, loops, functions","Pointers, arrays, structures","Bit manipulation and embedded-style programs","Learn from: CS50 (free), a C textbook, practice on HackerRank"],
+ "Python":["Syntax, lists, functions","NumPy and Matplotlib for signals","Serial communication with Arduino","Learn from: official tutorial, Kaggle Learn"],
+ "Verilog HDL":["Gates, adders, multiplexers","Flip-flops, counters, FSMs","Testbenches and FPGA implementation","Learn from: HDLBits (free), Vivado tutorials"],
+ "MATLAB":["Matrices and plotting","Signals, filters, FFT","Simulink models and communication links","Learn from: MathWorks Onramp (free)"],
+ "Arduino":["Blink, buttons, analog read","Sensors, LCD, motors","Interrupts, timers, serial","Learn from: Arduino docs, Tinkercad Circuits"],
+ "PCB design":["Schematic basics in KiCad","Footprints and 2-layer routing","Design rules and Gerber export","Learn from: KiCad official tutorials"],
+ "Embedded C":["Registers and GPIO","Timers, ADC, UART, SPI, I2C","RTOS tasks and low power","Learn from: STM32 tutorials, Keil examples"],
+ "IoT":["ESP32 WiFi and sensors","MQTT and cloud dashboards","Security basics and OTA updates","Learn from: ESP32 docs, Node-RED guides"]
+};
+const lv = ["Beginner","Intermediate","Advanced"];
+$("#skill-tabs").innerHTML = Object.keys(skills).map((k,i) => `<button aria-pressed="${i===0}">${k}</button>`).join("");
+function showSkill(k){
+  const s = skills[k];
+  $("#skill-box").innerHTML = `<h3>${esc(k)}</h3>` + lv.map((l,i) => `<div class="lvl"><b>${l}:</b> ${esc(s[i])}</div>`).join("") + `<p style="color:var(--mute);margin-bottom:0">${esc(s[3])}</p>`;
+}
+$("#skill-tabs").onclick = e => { if(e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#skill-tabs button").forEach(b => b.setAttribute("aria-pressed", b === e.target)); showSkill(e.target.textContent); };
+showSkill("C programming");
+
+/* Resume */
+function resume(){
+  const li = id => lines($(id).value).map(x => `<li>${esc(x)}</li>`).join("");
+  const sec = (t, id) => lines($(id).value).length ? `<h4>${t}</h4><ul>${li(id)}</ul>` : "";
+  $("#preview").innerHTML = `<h3>${esc($("#r-name").value)}</h3><p>${esc($("#r-contact").value)}</p><h4>Education</h4><p>${esc($("#r-edu").value)}</p>${sec("Technical skills","#r-skills")}${sec("Projects","#r-proj")}${sec("Certifications and achievements","#r-cert")}`;
+}
+document.querySelectorAll("#resume input,#resume textarea").forEach(el => el.oninput = resume); resume();
+$("#pdf").onclick = () => window.print();
+
+/* Interview */
+const iv = {
+ "ECE technical":[["What is the difference between a BJT and a MOSFET?","BJT is current controlled, MOSFET is voltage controlled. MOSFET has very high input impedance."],["What is Nyquist rate?","The minimum sampling rate, twice the highest signal frequency, to avoid aliasing."],["Why do we use a pull-up resistor?","To hold an input at a known high level when nothing is driving it."],["What is the difference between SPI and I2C?","SPI uses 4 wires and is faster. I2C uses 2 wires and supports many devices by address."],["What is a virtual ground in an op-amp?","With negative feedback, the inverting input sits at nearly the same voltage as the non-inverting input."]],
+ "HR":[["Tell me about yourself."],["Why do you want this role?"],["Describe a project where you faced a problem. How did you solve it?"],["What are your strengths and weaknesses?"],["Where do you see yourself in five years?"]],
+ "Aptitude":[["A train 120 m long crosses a pole in 6 s. What is its speed?","20 m/s, which is 72 km/h."],["If 8 workers finish a job in 12 days, how many days will 6 workers take?","16 days."],["Find the next number: 2, 6, 12, 20, 30, ?","42."]],
+ "Company-wise":[["Pick the company, then read its careers page, recent news and product list. Prepare 3 questions to ask them."],["For core companies, revise the basics of the team you apply to: VLSI, embedded, RF or networking."]],
+ "Mock questions":[["Explain one project from your resume in 2 minutes."],["Design a simple circuit to blink an LED. What components do you need?"],["What happens when you press a key on a keyboard? Explain at a hardware level."]]
+};
+$("#iv-tabs").innerHTML = Object.keys(iv).map((k,i) => `<button aria-pressed="${i===0}">${k}</button>`).join("");
+function showIv(k){ $("#iv-box").innerHTML = iv[k].map(q => q[1] ? `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>` : `<details><summary>${esc(q[0])}</summary><p>Practise answering out loud in under 2 minutes.</p></details>`).join(""); }
+$("#iv-tabs").onclick = e => { if(e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#iv-tabs button").forEach(b => b.setAttribute("aria-pressed", b === e.target)); showIv(e.target.textContent); };
+showIv("ECE technical");
+
+/* Showcase (kept in memory; send to Sheet later if you want) */
+const projs = [{t:"Smart plant monitor",p:"ESP32, soil moisture sensor, OLED",d:"Reads soil moisture and shows when to water.",g:""},{t:"Line follower robot",p:"Arduino Uno, IR sensors, L298N",d:"Follows a black line using two IR sensors.",g:""}];
+function showProjs(){
+  $("#proj-grid").innerHTML = projs.map(x => `<div class="card"><h3>${esc(x.t)}</h3>${x.p.split(",").map(c=>`<span class="tag">${esc(c.trim())}</span>`).join("")}<p>${esc(x.d)}</p>${/^https?:\/\//.test(x.g) ? `<a href="${esc(x.g)}" target="_blank" rel="noopener">View on GitHub</a>` : ""}</div>`).join("");
+}
+$("#p-add").onclick = () => {
+  const t = $("#p-title").value.trim(), d = $("#p-desc").value.trim();
+  if(!t || !d){ $("#p-err").textContent = "Add a title and a short description."; return; }
+  projs.unshift({t, p:$("#p-parts").value, d, g:$("#p-git").value.trim()});
+  $("#p-err").textContent = ""; ["#p-title","#p-parts","#p-desc","#p-git"].forEach(s => $(s).value = ""); showProjs();
+};
+showProjs();
+
+/* Registration -> Google Sheet via Apps Script */
+$("#reg").onsubmit = async e => {
+  e.preventDefault();
+  const m = $("#g-msg"), f = ["#g-name","#g-email","#g-college","#g-dept"].map(s => $(s));
+  if(f.some(x => !x.value.trim())){ m.className = "msg err"; m.textContent = "Fill in name, email, college and department."; return; }
+  if(!/^\S+@\S+\.\S+$/.test($("#g-email").value)){ m.className = "msg err"; m.textContent = "Enter a valid email address."; return; }
+  const data = {name:f[0].value, email:f[1].value, college:f[2].value, dept:f[3].value, year:$("#g-year").value, interest:$("#g-int").value};
+  if(!SCRIPT_URL){ m.className = "msg err"; m.textContent = "Backend not connected yet. Add your Apps Script URL in index.html."; return; }
+  try{
+    await fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify(data)});
+    m.className = "msg"; m.textContent = "Registered. Your details are saved."; $("#reg").reset();
+  }catch(_){ m.className = "msg err"; m.textContent = "Could not save. Check your connection and try again."; }
+};
+</script>
+</body>
+</html>
