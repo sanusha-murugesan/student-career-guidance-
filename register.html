@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | ECE CareerConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section id="contact">
+  <h2>Register your interest</h2>
+  <form class="card" id="reg" novalidate>
+    <label for="g-name">Student name</label><input id="g-name" required>
+    <label for="g-email">Email</label><input id="g-email" type="email" required>
+    <label for="g-college">College</label><input id="g-college" required>
+    <label for="g-dept">Department</label><input id="g-dept" value="ECE" required>
+    <label for="g-year">Year</label><select id="g-year"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+    <label for="g-int">Career interest</label><select id="g-int"></select>
+    <div class="row"><button class="btn" type="submit">Register</button></div>
+    <p class="msg" id="g-msg" role="status"></p>
+  </form>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="common.js"></script>
+<script>
+// Paste your Google Apps Script web app URL here after deploying (see README).
+const SCRIPT_URL = "";
+$("#g-int").innerHTML = ["VLSI design engineer","Embedded systems engineer","PCB design engineer","RF engineer","Telecommunications engineer","IoT developer","Hardware engineer","Signal processing engineer"].map(n => "<option>" + esc(n) + "</option>").join("");
+$("#reg").onsubmit = async e => {
+  e.preventDefault();
+  const m = $("#g-msg"), f = ["#g-name","#g-email","#g-college","#g-dept"].map(s => $(s));
+  if(f.some(x => !x.value.trim())){ m.className = "msg err"; m.textContent = "Fill in name, email, college and department."; return; }
+  if(!/^\S+@\S+\.\S+$/.test($("#g-email").value)){ m.className = "msg err"; m.textContent = "Enter a valid email address."; return; }
+  const data = {name:f[0].value, email:f[1].value, college:f[2].value, dept:f[3].value, year:$("#g-year").value, interest:$("#g-int").value};
+  if(!SCRIPT_URL){ m.className = "msg err"; m.textContent = "Backend not connected yet. Add your Apps Script URL in index.html."; return; }
+  try{
+    await fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify(data)});
+    m.className = "msg"; m.textContent = "Registered. Your details are saved."; $("#reg").reset();
+  }catch(_){ m.className = "msg err"; m.textContent = "Could not save. Check your connection and try again."; }
+};
+</script>
+</body>
+</html>
