@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | ECE CareerConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section id="showcase">
+  <h2>Student project showcase</h2>
+  <div class="grid" id="proj-grid"></div>
+  <h3 style="margin-top:32px">Add your project</h3>
+  <div class="card">
+    <label for="p-title">Project title</label><input id="p-title">
+    <label for="p-parts">Components used</label><input id="p-parts" placeholder="ESP32, DHT11, OLED">
+    <label for="p-desc">What does it do?</label><textarea id="p-desc" rows="3"></textarea>
+    <label for="p-git">GitHub link</label><input id="p-git" type="url" placeholder="https://github.com/...">
+    <div class="row"><button class="btn" id="p-add">Add project</button></div>
+    <p class="msg err" id="p-err" role="alert"></p>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="common.js"></script>
+<script>
+const projs = [{t:"Smart plant monitor",p:"ESP32, soil moisture sensor, OLED",d:"Reads soil moisture and shows when to water.",g:""},{t:"Line follower robot",p:"Arduino Uno, IR sensors, L298N",d:"Follows a black line using two IR sensors.",g:""}];
+function showProjs(){
+  $("#proj-grid").innerHTML = projs.map(x => `<div class="card"><h3>${esc(x.t)}</h3>${x.p.split(",").map(c=>`<span class="tag">${esc(c.trim())}</span>`).join("")}<p>${esc(x.d)}</p>${/^https?:\/\//.test(x.g) ? `<a href="${esc(x.g)}" target="_blank" rel="noopener">View on GitHub</a>` : ""}</div>`).join("");
+}
+$("#p-add").onclick = () => {
+  const t = $("#p-title").value.trim(), d = $("#p-desc").value.trim();
+  if(!t || !d){ $("#p-err").textContent = "Add a title and a short description."; return; }
+  projs.unshift({t, p:$("#p-parts").value, d, g:$("#p-git").value.trim()});
+  $("#p-err").textContent = ""; ["#p-title","#p-parts","#p-desc","#p-git"].forEach(s => $(s).value = ""); showProjs();
+};
+showProjs();
+</script>
+</body>
+</html>
