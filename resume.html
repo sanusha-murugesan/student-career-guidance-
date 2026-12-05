@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume builder | ECE CareerConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section id="resume">
+  <h2>Resume builder</h2>
+  <div class="resume-wrap">
+    <div>
+      <label for="r-name">Full name</label><input id="r-name" value="Your Name">
+      <label for="r-contact">Email and phone</label><input id="r-contact" placeholder="you@email.com, 98XXXXXXXX">
+      <label for="r-edu">Education</label><textarea id="r-edu" rows="2">B.E. Electronics and Communication Engineering, Your College, 2028</textarea>
+      <label for="r-skills">Technical skills (one per line)</label><textarea id="r-skills" rows="3">C Programming
+MATLAB
+Arduino</textarea>
+      <label for="r-proj">Projects (one per line)</label><textarea id="r-proj" rows="3">Smart plant monitor using ESP32 and soil sensor</textarea>
+      <label for="r-cert">Certifications and achievements (one per line)</label><textarea id="r-cert" rows="2"></textarea>
+      <div class="row"><button class="btn" id="pdf">Download as PDF</button></div>
+      <p class="msg" style="font-weight:400;color:var(--mute)">In the print window, choose "Save as PDF".</p>
+    </div>
+    <div id="print-area"><div id="preview" aria-live="polite"></div></div>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="common.js"></script>
+<script>
+function resume(){
+  const li = id => lines($(id).value).map(x => `<li>${esc(x)}</li>`).join("");
+  const sec = (t, id) => lines($(id).value).length ? `<h4>${t}</h4><ul>${li(id)}</ul>` : "";
+  $("#preview").innerHTML = `<h3>${esc($("#r-name").value)}</h3><p>${esc($("#r-contact").value)}</p><h4>Education</h4><p>${esc($("#r-edu").value)}</p>${sec("Technical skills","#r-skills")}${sec("Projects","#r-proj")}${sec("Certifications and achievements","#r-cert")}`;
+}
+document.querySelectorAll("#resume input,#resume textarea").forEach(el => el.oninput = resume); resume();
+$("#pdf").onclick = () => window.print();
+</script>
+</body>
+</html>
