@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview preparation | ECE CareerConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section id="interview">
+  <h2>Interview preparation</h2>
+  <div class="tabs" id="iv-tabs" role="group" aria-label="Question type"></div>
+  <div class="card" id="iv-box"></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="common.js"></script>
+<script>
+const iv = {
+ "ECE technical":[["What is the difference between a BJT and a MOSFET?","BJT is current controlled, MOSFET is voltage controlled. MOSFET has very high input impedance."],["What is Nyquist rate?","The minimum sampling rate, twice the highest signal frequency, to avoid aliasing."],["Why do we use a pull-up resistor?","To hold an input at a known high level when nothing is driving it."],["What is the difference between SPI and I2C?","SPI uses 4 wires and is faster. I2C uses 2 wires and supports many devices by address."],["What is a virtual ground in an op-amp?","With negative feedback, the inverting input sits at nearly the same voltage as the non-inverting input."]],
+ "HR":[["Tell me about yourself."],["Why do you want this role?"],["Describe a project where you faced a problem. How did you solve it?"],["What are your strengths and weaknesses?"],["Where do you see yourself in five years?"]],
+ "Aptitude":[["A train 120 m long crosses a pole in 6 s. What is its speed?","20 m/s, which is 72 km/h."],["If 8 workers finish a job in 12 days, how many days will 6 workers take?","16 days."],["Find the next number: 2, 6, 12, 20, 30, ?","42."]],
+ "Company-wise":[["Pick the company, then read its careers page, recent news and product list. Prepare 3 questions to ask them."],["For core companies, revise the basics of the team you apply to: VLSI, embedded, RF or networking."]],
+ "Mock questions":[["Explain one project from your resume in 2 minutes."],["Design a simple circuit to blink an LED. What components do you need?"],["What happens when you press a key on a keyboard? Explain at a hardware level."]]
+};
+$("#iv-tabs").innerHTML = Object.keys(iv).map((k,i) => `<button aria-pressed="${i===0}">${k}</button>`).join("");
+function showIv(k){ $("#iv-box").innerHTML = iv[k].map(q => q[1] ? `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>` : `<details><summary>${esc(q[0])}</summary><p>Practise answering out loud in under 2 minutes.</p></details>`).join(""); }
+$("#iv-tabs").onclick = e => { if(e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#iv-tabs button").forEach(b => b.setAttribute("aria-pressed", b === e.target)); showIv(e.target.textContent); };
+showIv("ECE technical");
+</script>
+</body>
+</html>
