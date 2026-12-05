@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers | ECE CareerConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section id="careers">
+  <h2>Career options for ECE</h2>
+  <p>Tap a role to see skills, tools and a roadmap.</p>
+  <div class="grid" id="career-grid"></div>
+  <div class="card" id="career-detail" tabindex="-1"></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="common.js"></script>
+<script>
+const careers = [
+ ["VLSI design engineer","Designs the chips inside phones and laptops.",["Digital electronics","Verilog HDL","CMOS basics"],["Xilinx Vivado","ModelSim","Cadence (college labs)"],["Learn digital design","Write Verilog and simulate","Do an FPGA mini project","Learn physical design basics"],"Semiconductor design companies, chip startups"],
+ ["Embedded systems engineer","Writes the software that runs inside devices.",["Embedded C","Microcontrollers","RTOS basics"],["Arduino IDE","STM32CubeIDE","Keil"],["Master C","Program Arduino and STM32","Learn UART, SPI and I2C","Build a sensor project"],"Automotive, consumer electronics, medical devices"],
+ ["PCB design engineer","Turns circuits into manufacturable boards.",["Circuit theory","Schematic capture","Signal integrity"],["KiCad","Altium Designer","EasyEDA"],["Learn basic circuits","Draw schematics in KiCad","Route a 2-layer board","Get it fabricated"],"Electronics manufacturers, design services firms"],
+ ["RF engineer","Works on antennas, radios and wireless links.",["Electromagnetics","Antenna theory","Smith chart"],["MATLAB","HFSS or CST (college labs)","Spectrum analyser"],["Revise EM theory","Simulate an antenna","Learn link budgets","Measure with a VNA if lab allows"],"Telecom, defence, satellite companies"],
+ ["Telecommunications engineer","Plans and maintains communication networks.",["Digital communication","Networking","4G and 5G basics"],["MATLAB","Wireshark","GNU Radio"],["Learn modulation","Study LTE and 5G","Simulate a link in MATLAB","Learn networking"],"Telecom operators, equipment makers"],
+ ["IoT developer","Connects sensors and devices to the internet.",["Sensors","ESP32 or Raspberry Pi","MQTT and HTTP"],["Arduino IDE","Blynk or Thingspeak","Node-RED"],["Learn Arduino","Use ESP32 WiFi","Send data to a cloud dashboard","Build a full IoT project"],"IoT startups, smart home and agriculture companies"],
+ ["Hardware engineer","Tests and validates electronic products.",["Analog and digital circuits","Debugging","Lab instruments"],["Oscilloscope","Multimeter","LTspice"],["Learn circuit analysis","Use LTspice","Debug real boards","Document test results"],"Electronics product companies"],
+ ["Signal processing engineer","Processes audio, image and radar signals.",["DSP","MATLAB or Python","Filters and FFT"],["MATLAB","Python with NumPy","Simulink"],["Learn DSP theory","Design FIR and IIR filters","Process real audio","Try an image or radar project"],"Audio, imaging, defence and AI companies"]
+];
+$("#career-grid").innerHTML = careers.map((c,i) => `<button class="card career" data-i="${i}"><h3>${esc(c[0])}</h3><span>${esc(c[1])}</span></button>`).join("");
+$("#career-grid").onclick = e => {
+  const b = e.target.closest(".career"); if(!b) return;
+  const c = careers[b.dataset.i], d = $("#career-detail");
+  const ul = a => "<ul>" + a.map(x => `<li>${esc(x)}</li>`).join("") + "</ul>";
+  d.innerHTML = `<h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><b>Required skills</b>${ul(c[2])}<b>Tools to learn</b>${ul(c[3])}<b>Roadmap</b><ol>${c[4].map(x=>`<li>${esc(x)}</li>`).join("")}</ol><b>Where to look for jobs</b><p>${esc(c[5])}</p>`;
+  d.style.display = "block"; d.focus(); d.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+</script>
+</body>
+</html>
