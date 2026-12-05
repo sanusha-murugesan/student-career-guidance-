@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills | ECE CareerConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section id="skills">
+  <h2>Skill development hub</h2>
+  <div class="tabs" id="skill-tabs" role="group" aria-label="Choose a skill"></div>
+  <div class="card" id="skill-box"></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="common.js"></script>
+<script>
+const skills = {
+ "C programming":["Variables, loops, functions","Pointers, arrays, structures","Bit manipulation and embedded-style programs","Learn from: CS50 (free), a C textbook, practice on HackerRank"],
+ "Python":["Syntax, lists, functions","NumPy and Matplotlib for signals","Serial communication with Arduino","Learn from: official tutorial, Kaggle Learn"],
+ "Verilog HDL":["Gates, adders, multiplexers","Flip-flops, counters, FSMs","Testbenches and FPGA implementation","Learn from: HDLBits (free), Vivado tutorials"],
+ "MATLAB":["Matrices and plotting","Signals, filters, FFT","Simulink models and communication links","Learn from: MathWorks Onramp (free)"],
+ "Arduino":["Blink, buttons, analog read","Sensors, LCD, motors","Interrupts, timers, serial","Learn from: Arduino docs, Tinkercad Circuits"],
+ "PCB design":["Schematic basics in KiCad","Footprints and 2-layer routing","Design rules and Gerber export","Learn from: KiCad official tutorials"],
+ "Embedded C":["Registers and GPIO","Timers, ADC, UART, SPI, I2C","RTOS tasks and low power","Learn from: STM32 tutorials, Keil examples"],
+ "IoT":["ESP32 WiFi and sensors","MQTT and cloud dashboards","Security basics and OTA updates","Learn from: ESP32 docs, Node-RED guides"]
+};
+const lv = ["Beginner","Intermediate","Advanced"];
+$("#skill-tabs").innerHTML = Object.keys(skills).map((k,i) => `<button aria-pressed="${i===0}">${k}</button>`).join("");
+function showSkill(k){
+  const s = skills[k];
+  $("#skill-box").innerHTML = `<h3>${esc(k)}</h3>` + lv.map((l,i) => `<div class="lvl"><b>${l}:</b> ${esc(s[i])}</div>`).join("") + `<p style="color:var(--mute);margin-bottom:0">${esc(s[3])}</p>`;
+}
+$("#skill-tabs").onclick = e => { if(e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#skill-tabs button").forEach(b => b.setAttribute("aria-pressed", b === e.target)); showSkill(e.target.textContent); };
+showSkill("C programming");
+</script>
+</body>
+</html>
