@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECE CareerConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section id="hero">
+  <h1>Build your future in electronics and communication</h1>
+  <p>Explore ECE careers, learn the right skills, and make a resume. All in one place.</p>
+  <div class="row"><a class="btn" href="careers.html">Explore careers</a><a class="btn alt" href="resume.html">Build your resume</a></div>
+  <svg id="wave" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Signal wave that changes with the slider"><path id="wp" fill="none" stroke="var(--acc)" stroke-width="3"/></svg>
+  <div class="freq"><label for="fr" style="margin:0">Signal frequency</label><input id="fr" type="range" min="1" max="12" value="3"></div>
+</section>
+<section style="padding-top:0">
+  <h2>What you can do here</h2>
+  <div class="grid"><a class="card pagecard" href="careers.html"><span class="step">1</span><h3>Careers</h3><span>Explore 8 ECE career paths with skills, tools and roadmaps.</span><b>Open</b></a><a class="card pagecard" href="skills.html"><span class="step">2</span><h3>Skill development</h3><span>Learning paths for C, Python, Verilog, MATLAB, Arduino and more.</span><b>Open</b></a><a class="card pagecard" href="resume.html"><span class="step">3</span><h3>Resume builder</h3><span>Fill a form, see a live resume, download it as PDF.</span><b>Open</b></a><a class="card pagecard" href="interview.html"><span class="step">4</span><h3>Interview preparation</h3><span>Technical, HR and aptitude questions with answers.</span><b>Open</b></a><a class="card pagecard" href="projects.html"><span class="step">5</span><h3>Project showcase</h3><span>Show your ECE projects with components and GitHub links.</span><b>Open</b></a><a class="card pagecard" href="register.html"><span class="step">6</span><h3>Register</h3><span>Join the community and tell us your career interest.</span><b>Open</b></a></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="common.js"></script>
+<script>
+function wave(){
+  const f = +$("#fr").value; let d = "";
+  for(let x = 0; x <= 600; x += 4) d += (x ? "L" : "M") + x + " " + (60 - 45 * Math.sin(x / 600 * f * 2 * Math.PI)).toFixed(1);
+  $("#wp").setAttribute("d", d);
+}
+$("#fr").oninput = wave; wave();
+</script>
+</body>
+</html>
